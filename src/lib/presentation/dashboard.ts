@@ -10,6 +10,7 @@ import type {
   ExamSummary,
   HomeworkSummary,
   LearningSummary,
+  LessonProgress,
   MyProgress,
 } from "@/types/student";
 import type { RingTone } from "@/types/ui";
@@ -36,6 +37,53 @@ export function summarizeLearning({ courses, lessons }: MyProgress): LearningSum
     courses: sorted,
     continueCourse: sorted.find((course) => coursePercent(course) < 100) ?? null,
   };
+}
+
+const DAY_MS = 86_400_000;
+const activityDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", dateStyle: "short" });
+const activityLabel = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", weekday: "short" });
+const activityDate = new Intl.DateTimeFormat("fa-IR", {
+  timeZone: "Asia/Tehran", weekday: "long", day: "numeric", month: "long",
+});
+
+/** Weekly activity and the current streak of recorded completions or submissions. */
+export function summarizeActivity(lessons: LessonProgress[], exams: ExamSubmission[], asOf: number) {
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = asOf - (6 - index) * DAY_MS;
+    return {
+      key: activityDay.format(date),
+      label: activityLabel.format(date),
+      date: activityDate.format(date),
+      lessons: 0,
+      exams: 0,
+    };
+  });
+  const byDay = new Map(days.map((day) => [day.key, day]));
+  const activeDays = new Set<string>();
+
+  function record(when: string | null, kind: "lessons" | "exams") {
+    const timestamp = timeOf(when);
+    if (!timestamp || timestamp > asOf) return;
+    const key = activityDay.format(timestamp);
+    activeDays.add(key);
+    const day = byDay.get(key);
+    if (day) day[kind] += 1;
+  }
+
+  lessons.forEach((lesson) => {
+    if (lesson.status === "completed") record(lesson.completed_at, "lessons");
+  });
+  exams.forEach((exam) => {
+    if (exam.grading_status !== "in_progress" && exam.grading_status !== "expired") {
+      record(exam.submitted_at, "exams");
+    }
+  });
+
+  const firstDay = activeDays.has(activityDay.format(asOf)) ? asOf : asOf - DAY_MS;
+  let streak = 0;
+  while (activeDays.has(activityDay.format(firstDay - streak * DAY_MS))) streak += 1;
+
+  return { days, streak };
 }
 
 /** A score still being graded counts in no average. */

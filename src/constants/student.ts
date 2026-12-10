@@ -10,6 +10,8 @@ export const studentResourceTitles: Record<StudentResourcePageKind, [string, str
 
 // Student dashboard
 
+export const DASHBOARD_HOMEWORK_FILTERS = { page: 1 };
+
 /** Courses listed under the featured one in "continue learning". */
 export const DASHBOARD_MORE_COURSES = 3;
 

@@ -1,32 +1,40 @@
 import Link from "next/link";
 import { studentQuickLinks } from "@/constants/navigation";
+import StatusBadge from "@/components/ui/StatusBadge";
+import DashboardSection from "./DashboardSection";
 
-/** Shortcut tiles to the student's other pages. */
-export default function QuickAccess() {
+/** Suggested learning actions link to the relevant student pages. */
+export default function QuickAccess({ className, pendingHomework, recentExams }: {
+  className?: string;
+  pendingHomework?: number | null;
+  recentExams?: number | null;
+}) {
+  const captions: Record<string, string | null> = {
+    homework: pendingHomework ? `${pendingHomework.toLocaleString("fa-IR")} در انتظار` : null,
+    tests: recentExams ? `${recentExams.toLocaleString("fa-IR")} ارسال` : null,
+  };
+
   return (
-    <section aria-labelledby="dashboard-quick-title">
-      <h2 id="dashboard-quick-title" className="mb-4 text-xl font-black">
-        دسترسی سریع
-      </h2>
-      {/* On phones the fifth tile spans both columns instead of sitting alone. */}
-      <ul className="grid grid-cols-2 gap-3 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
-        {studentQuickLinks.map(({ link, label, hint, icon: Icon }) => (
+    <DashboardSection id="dashboard-quick-title" title="پیشنهادهای امروز" className={className}>
+      <ul className="divide-y divide-border">
+        {studentQuickLinks.map(({ id, link, label, hint, icon: Icon }) => (
           <li key={link}>
             <Link
               href={link}
-              className="surface-card group flex h-full flex-col gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 sm:p-5"
+              className="group flex items-center gap-2.5 rounded-lg py-2 hover:text-brand-secondary dark:hover:text-brand-accent"
             >
-              <span className="grid size-11 place-items-center rounded-2xl bg-secondary-soft text-brand-secondary transition group-hover:bg-brand-accent group-hover:text-brand-primary dark:text-white">
-                <Icon className="size-5" aria-hidden="true" />
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary-soft text-brand-secondary group-hover:bg-accent-soft dark:text-white">
+                <Icon className="size-4" aria-hidden="true" />
               </span>
-              <span>
-                <span className="block font-bold">{label}</span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">{hint}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold sm:text-sm">{label}</span>
+                <span className="mt-0.5 block text-[11px] leading-5 text-muted-foreground">{hint}</span>
               </span>
+              {captions[id] && <StatusBadge tone={id === "homework" ? "warning" : "success"}>{captions[id]}</StatusBadge>}
             </Link>
           </li>
         ))}
       </ul>
-    </section>
+    </DashboardSection>
   );
 }

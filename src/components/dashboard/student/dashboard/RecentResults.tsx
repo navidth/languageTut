@@ -16,7 +16,6 @@ import { studentExamResultPath } from "@/lib/utils/routes";
 import type { ExamSubmission } from "@/types/exam";
 import type { ExamSummary } from "@/types/student";
 import type { RingTone, SectionStatus } from "@/types/ui";
-import DashboardSection from "./DashboardSection";
 
 const scoreTextTones: Record<RingTone, string> = {
   accent: "text-brand-accent",
@@ -30,17 +29,15 @@ export default function RecentResults({ exams, status }: { exams: ExamSummary; s
   const recent = exams.recent.slice(0, DASHBOARD_RECENT_RESULTS);
 
   return (
-    <DashboardSection
-      id="dashboard-results-title"
-      title="نتایج اخیر آزمون‌ها"
-      description="آخرین نمره تو در هر آزمون"
-      icon={MdQuiz}
-      action={{ href: ROUTES.studentTests, label: "همه آزمون‌ها" }}
-    >
+    <section aria-labelledby="dashboard-results-title">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h3 id="dashboard-results-title" className="text-sm font-bold">نتایج اخیر آزمون‌ها</h3>
+        <Link href={ROUTES.studentTests} className="brand-link text-xs">همه آزمون‌ها</Link>
+      </div>
       {status.loading ? (
         <div className="space-y-3" aria-hidden="true">
           {Array.from({ length: 3 }, (_, index) => (
-            <Skeleton key={index} className="h-16 rounded-2xl" />
+            <Skeleton key={index} className="h-11 rounded-lg" />
           ))}
         </div>
       ) : status.error ? (
@@ -54,7 +51,7 @@ export default function RecentResults({ exams, status }: { exams: ExamSummary; s
           action={<Link href={ROUTES.studentTests} className="brand-button rounded-xl px-5 py-2.5 text-sm">رفتن به تمرین‌های تستی</Link>}
         />
       ) : (
-        <ul className="-mx-2 space-y-1">
+        <ul className="divide-y divide-border">
           {recent.map((submission) => (
             <li key={submission.id}>
               <ResultRow submission={submission} />
@@ -62,7 +59,7 @@ export default function RecentResults({ exams, status }: { exams: ExamSummary; s
           ))}
         </ul>
       )}
-    </DashboardSection>
+    </section>
   );
 }
 
@@ -75,17 +72,17 @@ function ResultRow({ submission }: { submission: ExamSubmission }) {
   return (
     <Link
       href={studentExamResultPath(submission.practice_test)}
-      className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-secondary-soft/60 sm:gap-4"
+      className="group flex items-center gap-3 rounded-lg p-2 hover:bg-muted"
     >
       <ProgressRing
         value={pending ? null : percent}
         label={pending ? "در انتظار تصحیح" : `نمره: ${score}`}
         tone={tone}
         thickness={14}
-        className="size-12 shrink-0"
+        className="size-8 shrink-0"
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-bold">{submission.practice_test_title}</p>
+        <p className="truncate text-sm font-bold">{submission.practice_test_title}</p>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {formatExamType(submission.exam_type)} ·{" "}
           {formatPersianDate(submission.submitted_at, { day: "numeric", month: "long" })}

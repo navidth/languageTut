@@ -1,0 +1,17 @@
+.shell {
+  --background: #f5f8f8;
+  --border: #dce5e8;
+  --muted: #edf2f3;
+  --muted-foreground: #53666e;
+  --secondary-soft: #e6eff2;
+  background-color: var(--background);
+}
+
+:global(.dark) .shell {
+  --background: #131d22;
+  --border: #374750;
+  --card: #1d2b31;
+  --muted: #26363e;
+  --muted-foreground: #b6c8ce;
+  --secondary-soft: #263e48;
+}

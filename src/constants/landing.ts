@@ -129,9 +129,9 @@ export const extraPaths = [
   {
     icon: HiSparkles,
     title: "دستیار هوشمند یادگیری",
-    text: "تمرین، تحلیل پیشرفت و پیشنهاد مسیر با کمک هوش مصنوعی.",
+    text: "تمرین مکالمه، بازبینی نوشته و پرسیدن سؤال دربارهٔ درس‌ها از دستیار زبان.",
     href: "/ai",
-    available: false,
+    available: true,
   },
   {
     icon: HiOutlineChatAlt2,

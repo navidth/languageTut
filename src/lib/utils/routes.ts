@@ -1,11 +1,13 @@
 import { ROUTES } from "@/constants/routes";
+import type { TutorScope } from "@/types/tutor";
 
 export function coursePath(courseId: number | string) {
   return `${ROUTES.courses}/${courseId}`;
 }
 
-export function studentCoursePath(courseId: number) {
-  return `${ROUTES.studentCourses}/${courseId}`;
+export function studentCoursePath(courseId: number, lessonId?: number) {
+  const path = `${ROUTES.studentCourses}/${courseId}`;
+  return lessonId === undefined ? path : `${path}#lesson-${lessonId}`;
 }
 
 /** `course` lets the test page offer that course for purchase on a 403. */
@@ -27,4 +29,11 @@ export function studentHomeworkPath(filters: { course?: number } = {}) {
   return filters.course
     ? `${ROUTES.studentHomework}?course=${filters.course}`
     : ROUTES.studentHomework;
+}
+
+export function tutorChatPath({ course, lesson }: TutorScope = {}) {
+  const query = new URLSearchParams();
+  if (course !== undefined) query.set("course", String(course));
+  if (lesson !== undefined) query.set("lesson", String(lesson));
+  return query.size ? `${ROUTES.ai}?${query}` : ROUTES.ai;
 }

@@ -20,3 +20,8 @@ export function isPanelEntryActive(entry: PanelNavEntry, pathName: string) {
     ? entry.links.some((link) => isPanelLinkActive(link, pathName))
     : isPanelLinkActive(entry, pathName);
 }
+
+/** Prefer a matching detail link over its parent page. */
+export function activePanelLink(links: PanelLink[], pathname: string) {
+  return links.filter((link) => isPanelLinkActive(link, pathname)).sort((a, b) => b.link.length - a.link.length)[0];
+}

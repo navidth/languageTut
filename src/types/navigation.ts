@@ -17,20 +17,17 @@ export type PanelLink = {
       id: string;
       link: string;
       label: string;
-      /** One line about the page, under its label in the phone menu and on tiles. */
+      /** One line about the page, used in search and on dashboard shortcuts. */
       hint: string;
       icon: IconType;
       /** Marked only on this path, not on the pages under it. */
       exact?: boolean;
 };
 
-/** Related pages under one heading, which opens them instead of navigating. */
+/** Related pages under one heading in the student menu. */
 export type PanelGroup = {
       id: string;
       label: string;
-      /** For the phone dock, where the full label does not fit. */
-      shortLabel: string;
-      icon: IconType;
       links: PanelLink[];
 };
 

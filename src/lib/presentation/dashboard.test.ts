@@ -4,6 +4,7 @@ import {
   firstName,
   percentTone,
   scoreTone,
+  summarizeActivity,
   summarizeExams,
   summarizeHomework,
   summarizeLearning,
@@ -51,6 +52,27 @@ describe("dashboard summaries", () => {
 
     expect(summary.overallPercent).toBeNull();
     expect(summary.continueCourse).toBeNull();
+  });
+
+  it("groups recorded activity by Tehran dates across midnight", () => {
+    const asOf = Date.parse("2026-12-06T21:00:00Z");
+    const beforeMidnight = "2026-12-06T20:29:59Z";
+    const afterMidnight = "2026-12-06T20:30:00Z";
+    const activity = summarizeActivity([
+      { id: 1, lesson: 1, lesson_title: "Reading", status: "completed", completed_at: beforeMidnight },
+      { id: 2, lesson: 2, lesson_title: "Listening", status: "completed", completed_at: afterMidnight },
+      { id: 3, lesson: 3, lesson_title: "Writing", status: "completed", completed_at: "2026-11-30T20:29:59Z" },
+      { id: 4, lesson: 4, lesson_title: "Speaking", status: "in_progress", completed_at: null },
+    ], [
+      buildExamSubmission({ id: 1, submitted_at: afterMidnight, grading_status: "pending" }),
+      buildExamSubmission({ id: 2, submitted_at: afterMidnight, grading_status: "expired" }),
+      buildExamSubmission({ id: 3, submitted_at: "2026-12-06T21:00:01Z" }),
+    ], asOf);
+
+    expect(activity.days.map((day) => [day.lessons, day.exams])).toEqual([
+      [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [1, 1],
+    ]);
+    expect(activity.streak).toBe(2);
   });
 
   it("averages the latest graded score of each test", () => {

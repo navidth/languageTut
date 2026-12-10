@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HiCheckCircle, HiChevronLeft, HiClock } from "react-icons/hi";
-import { MdAssignment } from "react-icons/md";
 import AsyncState from "@/components/ui/AsyncState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import StatusBadge from "@/components/ui/StatusBadge";
@@ -11,7 +10,6 @@ import { studentHomeworkDetailPath } from "@/lib/utils/routes";
 import type { Homework } from "@/types/homework";
 import type { HomeworkSummary } from "@/types/student";
 import type { SectionStatus } from "@/types/ui";
-import DashboardSection from "./DashboardSection";
 
 /** Homework still to send, nearest deadline first. */
 export default function UpcomingHomework({
@@ -28,28 +26,27 @@ export default function UpcomingHomework({
   const hidden = homework.pending.length - shown.length;
 
   return (
-    <DashboardSection
-      id="dashboard-homework-title"
-      title="تکالیف پیش رو"
-      icon={MdAssignment}
-      action={{ href: ROUTES.studentHomework, label: "همه تکالیف" }}
-    >
+    <section aria-labelledby="dashboard-homework-title">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h3 id="dashboard-homework-title" className="scroll-mt-36 text-sm font-bold">تکالیف پیش رو</h3>
+        <Link href={ROUTES.studentHomework} className="brand-link text-xs">همه تکالیف</Link>
+      </div>
       {status.loading ? (
         <div className="space-y-3" aria-hidden="true">
           {Array.from({ length: 2 }, (_, index) => (
-            <Skeleton key={index} className="h-24 rounded-2xl" />
+            <Skeleton key={index} className="h-12 rounded-lg" />
           ))}
         </div>
       ) : status.error ? (
         <AsyncState message={status.error} retry={status.retry} />
       ) : shown.length === 0 ? (
-        <p className="flex items-center gap-3 rounded-2xl bg-success-soft p-4 text-sm font-bold text-success">
-          <HiCheckCircle className="size-6 shrink-0" aria-hidden="true" />
+        <p className="flex items-center gap-2 rounded-lg bg-success-soft p-3 text-xs font-bold text-success">
+          <HiCheckCircle className="size-5 shrink-0" aria-hidden="true" />
           تکلیف در انتظاری نداری؛ عالیه!
         </p>
       ) : (
         <>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border">
             {shown.map((item) => (
               <li key={item.id}>
                 <HomeworkRow homework={item} fetchedAt={fetchedAt} />
@@ -65,7 +62,7 @@ export default function UpcomingHomework({
           )}
         </>
       )}
-    </DashboardSection>
+    </section>
   );
 }
 
@@ -76,26 +73,23 @@ function HomeworkRow({ homework, fetchedAt }: { homework: Homework; fetchedAt: n
   return (
     <Link
       href={studentHomeworkDetailPath(homework.id)}
-      className="group block rounded-2xl bg-secondary-soft/45 p-4 ring-1 ring-inset ring-transparent transition hover:bg-secondary-soft/70 hover:ring-brand-accent/40"
+      className="group flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-2.5 hover:bg-muted"
     >
-      <div className="flex items-start justify-between gap-3">
-        <p className="font-bold leading-7">{homework.title}</p>
-        <HiChevronLeft
-          className="mt-1 size-5 shrink-0 text-muted-foreground transition group-hover:-translate-x-0.5 group-hover:text-brand-accent"
-          aria-hidden="true"
-        />
+      <div className="min-w-0 flex-1 basis-32">
+        <p className="text-sm font-bold leading-6">{homework.title}</p>
+        <p className="truncate text-xs text-muted-foreground">
+          {homework.course_title}
+          {homework.lesson_title ? ` · ${homework.lesson_title}` : ""}
+        </p>
       </div>
-      <p className="truncate text-xs text-muted-foreground">
-        {homework.course_title}
-        {homework.lesson_title ? ` · ${homework.lesson_title}` : ""}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         <StatusBadge tone={due?.tone ?? "neutral"}>
           <HiClock className="size-3.5" aria-hidden="true" />
           {due?.text ?? "بدون مهلت"}
         </StatusBadge>
         {late && <StatusBadge tone="warning">ارسال با تأخیر پذیرفته می‌شود</StatusBadge>}
       </div>
+      <HiChevronLeft className="size-4 shrink-0 text-muted-foreground group-hover:text-brand-accent" aria-hidden="true" />
     </Link>
   );
 }

@@ -10,9 +10,11 @@ const studentMocks = vi.hoisted(() => ({
   mySubmissions: vi.fn(),
 }));
 const homeworkMocks = vi.hoisted(() => ({ list: vi.fn() }));
+const courseMocks = vi.hoisted(() => ({ lessons: vi.fn() }));
 
 vi.mock("@/lib/services/studentApi", () => ({ studentApi: studentMocks }));
 vi.mock("@/lib/services/homeworkApi", () => ({ homeworkApi: homeworkMocks }));
+vi.mock("@/lib/services/coursesApi", () => ({ coursesApi: courseMocks }));
 vi.mock("@/components/auth/AuthFlowProvider", () => ({
   useAuthFlow: () => ({ startAuthFlow: vi.fn(), busy: false }),
 }));
@@ -49,6 +51,7 @@ describe("StudentDashboardUI", () => {
     studentMocks.enrollments.mockResolvedValue(buildPage([]));
     studentMocks.mySubmissions.mockResolvedValue([]);
     homeworkMocks.list.mockResolvedValue(buildPage([]));
+    courseMocks.lessons.mockResolvedValue(buildPage([]));
   });
 
   it("holds the place of the numbers while the overview loads", async () => {
@@ -127,6 +130,27 @@ describe("StudentDashboardUI", () => {
 
     expect(await screen.findByText("سطحت هنوز مشخص نشده است")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /شروع آزمون تعیین سطح/ })).toHaveAttribute("href", "/student/placement-test");
+  });
+
+  it("links both learning actions to the published lesson already in progress", async () => {
+    studentMocks.progress.mockResolvedValue({
+      courses: [courseProgress(16, 3, "2026-10-18T00:00:00Z")],
+      lessons: [
+        { lesson: 91, status: "in_progress" },
+        { lesson: 93, status: "in_progress" },
+      ],
+    });
+    courseMocks.lessons.mockResolvedValue(buildPage([
+      { id: 91, course: 16, order: 4, title: "Unpublished lesson", is_published: false },
+      { id: 92, course: 16, order: 5, title: "Next unstarted lesson", is_published: true },
+      { id: 93, course: 16, order: 6, title: "Making recommendations", is_published: true },
+    ]));
+    renderWithStore(<StudentDashboardUI />, { user: testStudent });
+
+    expect(await screen.findByText("Making recommendations")).toBeInTheDocument();
+    expect(courseMocks.lessons).toHaveBeenCalledWith(16, 1);
+    expect(screen.getByRole("link", { name: /ادامه درس/ })).toHaveAttribute("href", "/student/all-courses/16#lesson-93");
+    expect(screen.getByRole("link", { name: /ادامه یادگیری/ })).toHaveAttribute("href", "/student/all-courses/16#lesson-93");
   });
 
   it("marks the student's level on the CEFR path", async () => {

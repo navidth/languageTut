@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Progress } from "flowbite-react";
-import { HiArrowLeft, HiChevronLeft } from "react-icons/hi";
+import { HiArrowLeft, HiChevronLeft, HiOutlineClock } from "react-icons/hi";
 import { MdCastForEducation } from "react-icons/md";
 import AsyncState from "@/components/ui/AsyncState";
 import EmptyState from "@/components/ui/EmptyState";
@@ -12,21 +12,27 @@ import { BRAND_PROGRESS_THEME } from "@/constants/ui";
 import { coursePercent } from "@/lib/presentation/dashboard";
 import { formatPersianDate } from "@/lib/utils/date";
 import { studentCoursePath } from "@/lib/utils/routes";
+import type { Lesson } from "@/types/course";
 import type { CourseProgress, LearningSummary } from "@/types/student";
 import type { SectionStatus } from "@/types/ui";
 import DashboardSection from "./DashboardSection";
+import styles from "./dashboard.module.css";
 
 const fa = (value: number) => value.toLocaleString("fa-IR");
 
 /** The course to pick up again, then the student's other courses. */
 export default function ContinueLearning({
   learning,
+  resumeLesson,
   enrollmentCount,
   status,
+  className,
 }: {
   learning: LearningSummary;
+  resumeLesson: Lesson | null;
   enrollmentCount: number;
   status: SectionStatus;
+  className?: string;
 }) {
   const featured = learning.continueCourse ?? learning.courses[0] ?? null;
   const others = learning.courses.filter((course) => course !== featured).slice(0, DASHBOARD_MORE_COURSES);
@@ -35,9 +41,9 @@ export default function ContinueLearning({
     <DashboardSection
       id="dashboard-courses-title"
       title="ادامه یادگیری"
-      description="دوره‌هایی که در آن‌ها پیش رفته‌ای"
-      icon={MdCastForEducation}
-      action={{ href: "/student/courses", label: "کورس‌های من" }}
+      className={className}
+      headingSize="text-[1.375rem]"
+      action={featured ? undefined : { href: "/student/courses", label: "کورس‌های من" }}
     >
       {status.loading ? (
         <div aria-hidden="true">
@@ -66,7 +72,7 @@ export default function ContinueLearning({
         )
       ) : (
         <>
-          <FeaturedCourse course={featured} />
+          <FeaturedCourse course={featured} lesson={resumeLesson} />
           {others.length > 0 && (
             <ul className="mt-3 divide-y divide-border">
               {others.map((course) => (
@@ -82,49 +88,44 @@ export default function ContinueLearning({
   );
 }
 
-function FeaturedCourse({ course }: { course: CourseProgress }) {
+function FeaturedCourse({ course, lesson }: { course: CourseProgress; lesson: Lesson | null }) {
   const percent = Math.round(coursePercent(course));
   const finished = percent >= 100;
+  const lessonCount = lesson
+    ? `درس ${fa(lesson.order)} از ${fa(course.total_lessons)}`
+    : `${fa(course.completed_lessons)} از ${fa(course.total_lessons)} درس تکمیل شده`;
 
   return (
-    <article className="relative overflow-hidden rounded-2xl bg-linear-to-br from-secondary-soft via-secondary-soft/60 to-accent-soft/70 p-5 sm:p-6 dark:to-secondary-soft/30">
-      <div className="pointer-events-none absolute -end-10 -top-12 size-40 rounded-full bg-brand-accent/10 blur-2xl" aria-hidden="true" />
-      <div className="relative">
+    <article className="grid items-stretch gap-3 min-[900px]:grid-cols-[minmax(7.5rem,0.65fr)_minmax(0,1.35fr)] min-[900px]:gap-4">
+      <div aria-hidden="true" className={`${styles.artwork} ${styles.courseCover} flex min-h-26 flex-col rounded-xl px-3.5 pt-3.5 pb-2.5 text-white`}>
+        <span className="block h-[5px] w-11 rounded-full bg-brand-accent" />
+        <span className="mt-1.5 line-clamp-2 max-w-[72%] text-[1.375rem] font-bold leading-6"><bdi dir="auto">{course.course_title}</bdi></span>
+        <span className="mt-auto pt-2 text-[10px] leading-3 text-[#c1d9e3]">دورهٔ سطح {course.level}</span>
+      </div>
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge tone="info">سطح {course.level}</StatusBadge>
-          {finished && <StatusBadge tone="success">تکمیل شده</StatusBadge>}
+          <StatusBadge tone={finished ? "success" : "info"}>{finished ? "تکمیل‌شده" : "در جریان"}</StatusBadge>
+          <p className="text-[12px] leading-5 text-muted-foreground">{lessonCount}</p>
         </div>
-        <h3 className="mt-3 text-xl font-black leading-8 sm:text-2xl">{course.course_title}</h3>
-        <p className="mt-1 text-xs text-muted-foreground">
-          آخرین فعالیت: {formatPersianDate(course.updated_at, { day: "numeric", month: "long", year: "numeric" })}
-        </p>
-
-        {/* Flowbite puts `className` on the inner bar, so the wrapper grows. */}
-        <div className="mt-5 flex items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <Progress
-              progress={percent}
-              size="md"
-              theme={BRAND_PROGRESS_THEME}
-              textLabel={`پیشرفت ${course.course_title}`}
-            />
-          </div>
-          <span className="text-sm font-black">{fa(percent)}٪</span>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">
-            <strong className="text-foreground">{fa(course.completed_lessons)}</strong> از{" "}
-            {fa(course.total_lessons)} درس تکمیل شده
+        <h3 className="mt-2 text-[1.375rem] font-bold leading-7"><bdi dir="auto">{course.course_title}</bdi></h3>
+        {lesson && <p className="mt-1.5 text-sm leading-5"><bdi dir="auto">{lesson.title}</bdi></p>}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-xs leading-5">
+          <p className="flex items-center gap-1 text-muted-foreground">
+            <HiOutlineClock className="size-4 shrink-0" aria-hidden="true" />
+            آخرین فعالیت: {formatPersianDate(course.updated_at, { day: "numeric", month: "long" })}
           </p>
-          <Link
-            href={studentCoursePath(course.course)}
-            className="brand-button inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
-          >
-            {finished ? "مرور دوره" : "ادامه دوره"}
-            <HiArrowLeft className="size-4" aria-hidden="true" />
-          </Link>
+          <span className="font-bold text-brand-secondary dark:text-white">{fa(percent)}٪ تکمیل‌شده</span>
         </div>
+        <div className="mt-1.5">
+          <Progress progress={percent} size="sm" theme={BRAND_PROGRESS_THEME} textLabel={`پیشرفت ${course.course_title}`} />
+        </div>
+        <Link
+          href={studentCoursePath(course.course, lesson?.id)}
+          className={`${styles.primaryAction} brand-button mt-2.5 inline-flex min-h-11 items-center gap-2.5 rounded-lg px-3.5 text-[13px]`}
+        >
+          {finished ? "مرور دوره" : lesson ? "ادامه درس" : "ادامه دوره"}
+          <HiArrowLeft className="size-4" aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );

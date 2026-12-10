@@ -17,6 +17,7 @@ export function dashboardRouteForRole(role: UserRole) {
 }
 
 export function resolveAuthFlow(user: User, intent: AuthIntent) {
+  if (intent === "tutor") return { type: "navigate", href: ROUTES.ai } as const;
   if (intent === "placement") {
     return { type: "navigate", href: ROUTES.placementTest } as const;
   }
@@ -36,7 +37,7 @@ export function resolvePostAuthenticationFlow(
   intent: AuthIntent,
   authenticationMode: AuthenticationMode,
 ) {
-  if (authenticationMode === "signup") {
+  if (authenticationMode === "signup" && intent !== "tutor") {
     return { type: "placement-section" } as const;
   }
 

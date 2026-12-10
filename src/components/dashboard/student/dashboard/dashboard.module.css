@@ -1,0 +1,124 @@
+.overview {
+  --dashboard-ink: #173642;
+  --dashboard-outline: #4a7787;
+  --dashboard-tint: #e8f0f3;
+  --border: #e0e6e9;
+  --muted: #f2f5f6;
+  --muted-foreground: #53636b;
+  --secondary-soft: var(--dashboard-tint);
+  --primary-soft: var(--muted);
+}
+
+:global(.dark) .overview {
+  --dashboard-tint: #253c46;
+  --border: #41474c;
+  --muted: #2b3034;
+  --muted-foreground: #c1cbd0;
+}
+
+.sections {
+  display: grid;
+  gap: 1rem;
+  grid-template-areas: 'course' 'overview' 'plan' 'activity' 'skills' 'assignments' 'tutor';
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sections > * {
+  min-width: 0;
+}
+
+@media (min-width: 72rem) {
+  .sections {
+    grid-template-areas:
+      'overview overview'
+      'course plan'
+      'activity skills'
+      'assignments tutor';
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .course,
+  .plan,
+  .activity,
+  .skills {
+    align-self: stretch;
+  }
+}
+
+.course {
+  grid-area: course;
+  border-color: var(--dashboard-outline);
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgb(23 54 66 / 0.06);
+}
+.stats { grid-area: overview; }
+.plan { grid-area: plan; }
+.activity { grid-area: activity; }
+.skills { grid-area: skills; }
+.assignments { grid-area: assignments; }
+.tutor { grid-area: tutor; }
+
+.artwork {
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--dashboard-ink);
+  background-image: repeating-radial-gradient(
+    circle at center,
+    transparent 0 1.45rem,
+    rgb(255 255 255 / 0.12) 1.45rem calc(1.45rem + 1px),
+    transparent calc(1.45rem + 1px) 2.3rem
+  );
+  background-repeat: no-repeat;
+  background-position: left -0.5rem center;
+  background-size: 23rem 23rem;
+}
+
+@media (width < 40rem) {
+  .hero {
+    background-image: none;
+  }
+}
+
+.courseCover {
+  position: relative;
+  background-image: radial-gradient(
+    circle at left 3.125rem bottom 0.625rem,
+    transparent 0 3.375rem,
+    var(--dashboard-outline) 3.375rem calc(3.375rem + 1px),
+    transparent calc(3.375rem + 1px) 4.625rem,
+    var(--dashboard-outline) 4.625rem calc(4.625rem + 1px),
+    transparent calc(4.625rem + 1px)
+  );
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+.courseCover::after {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  bottom: 0.625rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--brand-accent);
+  content: '';
+}
+
+.heroProgress {
+  border-color: var(--dashboard-outline);
+  background: #1c4150;
+  --secondary-soft: var(--dashboard-outline);
+}
+
+.primaryAction {
+  box-shadow: none;
+}
+
+.activityTrack {
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0 calc(25% - 1px),
+    color-mix(in srgb, var(--border) 65%, transparent) calc(25% - 1px) 25%
+  );
+}

@@ -50,7 +50,8 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --shadow-brand-sm: 0 1px 2px rgb(19 9 18 / 0.06), 0 8px 24px rgb(85 38 79 / 0.07);
+  --shadow-brand-sm:
+    0 1px 2px rgb(19 9 18 / 0.06), 0 8px 24px rgb(85 38 79 / 0.07);
   --shadow-brand-md: 0 18px 48px rgb(19 9 18 / 0.13);
 }
 
@@ -60,12 +61,14 @@
 
   /* Immutable brand colors */
   --brand-primary: #130912;
-  --brand-secondary: #55264f;
+  --brand-secondary: #244a5a;
   --brand-accent: #e77917;
   --brand-background: #fafafa;
 
   /* Typography */
-  --font-english: var(--font-abyssinica-sil), "Abyssinica SIL", Georgia, "Times New Roman", serif;
+  --font-english:
+    var(--font-abyssinica-sil), "Abyssinica SIL", Georgia, "Times New Roman",
+    serif;
   --font-persian: var(--font-iran-sans), IRANSans, Tahoma, Arial, sans-serif;
 
   /* Semantic light theme */
@@ -206,7 +209,8 @@ option {
 
 :where(a, button, input, select, textarea, summary) {
   transition-duration: 180ms;
-  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-property:
+    color, background-color, border-color, box-shadow, opacity, transform;
   transition-timing-function: ease-out;
 }
 
@@ -261,7 +265,11 @@ option {
   }
 
   .landing-dot-grid {
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--brand-secondary) 22%, transparent) 1px, transparent 1px);
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--brand-secondary) 22%, transparent) 1px,
+      transparent 1px
+    );
     background-size: 22px 22px;
     mask-image: linear-gradient(to bottom, #000, transparent);
   }
@@ -280,7 +288,11 @@ option {
 
   .page-hero {
     background:
-      radial-gradient(circle at 12% 18%, rgb(231 121 23 / 0.28), transparent 31%),
+      radial-gradient(
+        circle at 12% 18%,
+        rgb(231 121 23 / 0.28),
+        transparent 31%
+      ),
       linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
     color: #ffffff;
     box-shadow: var(--shadow-brand-md);

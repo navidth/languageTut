@@ -11,7 +11,7 @@ import { formatCoursePrice, formatCourseType } from "@/lib/presentation/course";
 import { formatSkillName } from "@/lib/presentation/skill";
 import { getApiErrorMessage } from "@/lib/services/apiErrors";
 import { openPaymentPage } from "@/lib/utils/payment";
-import { studentHomeworkPath } from "@/lib/utils/routes";
+import { studentHomeworkPath, tutorChatPath } from "@/lib/utils/routes";
 import {
   activateCourse,
   fetchCourseDetail,
@@ -62,6 +62,12 @@ export default function StudentCourseDetailPage({ courseId }: { courseId: number
     void dispatch(fetchCourseLessons({ courseId, page }));
     void dispatch(fetchCourseProgress({ courseId }));
   }, [courseId, dispatch, hasAccess, page]);
+
+  useEffect(() => {
+    if (!hasAccess || !lessons) return;
+    const target = lessons.results.find(({ id }) => window.location.hash === `#lesson-${id}`);
+    if (target) document.getElementById(`lesson-${target.id}`)?.scrollIntoView({ block: "start" });
+  }, [hasAccess, lessons]);
 
   async function handleActivate() {
     if (!course) return;
@@ -217,6 +223,7 @@ export default function StudentCourseDetailPage({ courseId }: { courseId: number
           <div><h2 id={COURSE_LESSONS_SECTION_ID} className="text-2xl font-black">درس‌های دوره</h2><p className="mt-2 text-sm text-muted-foreground">شروع دوره از یکی از درس‌های زیر انجام می‌شود.</p></div>
           <div className="flex flex-wrap items-center justify-end gap-2">
             {course.has_access && <Link href={studentHomeworkPath({ course: course.id })} className="ghost-button rounded-full px-4 py-1.5 text-sm">تکالیف این دوره</Link>}
+            {course.has_access && <Link href={tutorChatPath({ course: course.id })} className="ghost-button rounded-full px-4 py-1.5 text-sm">گفتگو دربارهٔ دوره</Link>}
             <span className="rounded-full bg-secondary-soft px-3 py-1 text-sm text-muted-foreground">{course.lessons_count.toLocaleString("fa-IR")} درس</span>
           </div>
         </div>
@@ -280,6 +287,7 @@ function LessonCard({ lesson, busy, active, feedback, action, toggle }: {
           {currentBusy && busy?.action === "start" ? "در حال شروع..." : active ? "بستن محتوای درس" : "شروع درس"}
         </button>
         {active && <button type="button" disabled={currentBusy} onClick={() => action(lesson, "complete")} className="ghost-button rounded-xl px-5 py-2.5 text-sm disabled:opacity-60">{currentBusy && busy?.action === "complete" ? "در حال ثبت..." : "تکمیل درس"}</button>}
+        <Link href={tutorChatPath({ course: lesson.course, lesson: lesson.id })} prefetch={false} className="ghost-button rounded-xl px-4 py-2.5 text-sm">از دستیار بپرس</Link>
       </div>
       {feedback && <p className={`${feedback.type === "success" ? "feedback-success" : "feedback-error"} mt-4 rounded-xl p-3 text-sm`} role={feedback.type === "error" ? "alert" : "status"}>{feedback.text}</p>}
       {active && (

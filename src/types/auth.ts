@@ -88,7 +88,7 @@ export type UserRequest = {
 /** Body of `PATCH /api/auth/me/`: only the fields being changed. */
 export type PatchedUserRequest = Partial<UserRequest>;
 
-export type AuthIntent = "learning" | "placement";
+export type AuthIntent = "learning" | "placement" | "tutor";
 
 export type AuthenticationMode = "login" | "signup";
 

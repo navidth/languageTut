@@ -12,11 +12,12 @@ import HeaderMenu, {
   headerMenuPanelClassName,
   headerMenuTitleClassName,
 } from "./HeaderMenu";
+import UserAvatar from "./UserAvatar";
 
 const triggerClassName =
   "relative flex h-10 w-fit items-center justify-center rounded-xl border border-border !bg-popover px-5 text-center text-sm font-medium !text-popover-foreground shadow-[var(--shadow-brand-md)] hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-100 dark:border-gray-600 dark:hover:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700";
 
-function UserDropdown() {
+function UserDropdown({ compact = false }: { compact?: boolean }) {
   const dispatch = useAppDispatch();
   const router = useRouter();
   // StoreProvider restores a stored session on every dashboard page.
@@ -28,25 +29,24 @@ function UserDropdown() {
   };
 
   const profilePath = user?.role === "teacher" ? "/teacher" : "/student/profile";
-  const displayName = user?.full_name ?? "کاربر مهمان";
 
   return (
     <HeaderMenu
       id="dashboard-user-menu"
       ariaLabel="منوی کاربر"
-      triggerClassName={triggerClassName}
+      triggerClassName={compact ? "grid size-8 cursor-pointer place-items-center rounded-full hover:ring-2 hover:ring-border" : triggerClassName}
       // The menu opens from the header's left edge, so it may use the full width.
       menuClassName={`${headerMenuPanelClassName} max-w-[calc(100vw-2rem)]`}
-      label={
+      label={compact ? <UserAvatar name={user?.full_name} /> : (
         <>
           <span className="flex items-center gap-2 rounded-xl text-foreground">
             <BsPersonCircle className="h-5 w-5 text-brand-secondary dark:text-brand-accent" aria-hidden="true" />
             {/* Phones show only the avatar; the menu header names the user. */}
-            <span className="hidden max-w-40 truncate sm:inline">{displayName}</span>
+            <span className="hidden max-w-40 truncate sm:inline">{user?.full_name ?? "کاربر مهمان"}</span>
           </span>
           <HiChevronDown className="ml-2 h-4 w-4" aria-hidden="true" />
         </>
-      }
+      )}
     >
       <div className="py-1">
         {user && (

@@ -76,6 +76,7 @@ export default function AuthFlowProvider({ children }: { children: React.ReactNo
     authenticationMode: AuthenticationMode = "login",
   ) => {
     if (navigationStartedRef.current) return;
+    if (requestedIntent === "tutor" && pathname === ROUTES.ai) return;
     const nextAction = resolvePostAuthenticationFlow(
       latestUser,
       requestedIntent,

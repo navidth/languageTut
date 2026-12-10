@@ -1,6 +1,7 @@
 import axios, { AxiosError } from "axios";
 import { normalizeApiError } from "@/lib/services/apiErrors";
 import { BACKEND_BASE_URL, ACCESS_TOKEN_SKEW_MS } from "@/constants/api";
+import { ROUTES } from "@/constants/routes";
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, SESSION_EXPIRED_EVENT } from "@/constants/storage";
 import type { RetryableRequestConfig } from "@/types/api";
 
@@ -101,11 +102,9 @@ function expireSession() {
   clearAuthStorage();
   window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
   const path = window.location.pathname;
-  // Student pages are intentionally public at the routing layer. Let their
-  // existing loading/error UI handle an unauthenticated API response so
-  // browser Back navigation is not replaced by a forced redirect.
-  const isStudentRoute = path === "/student" || path.startsWith("/student/");
-  if (path !== "/" && !isStudentRoute) {
+  // These routes render their own login prompt after session expiry.
+  const canPromptForLogin = path === ROUTES.studentDashboard || path.startsWith(`${ROUTES.studentDashboard}/`) || path === ROUTES.ai;
+  if (path !== ROUTES.home && !canPromptForLogin) {
     window.location.assign("/");
   }
 }

@@ -8,15 +8,15 @@ import type { CurrentLevel } from "@/types/level";
 import DashboardSection from "./DashboardSection";
 
 /** The student's CEFR level on the A1–C2 path, or the way to find it. */
-export default function LevelCard({ level }: { level: CurrentLevel | null }) {
+export default function LevelCard({ level, className }: { level: CurrentLevel | null; className?: string }) {
   const reached = level ? CEFR_LEVELS.indexOf(level) : -1;
 
   return (
     <DashboardSection
       id="dashboard-level-title"
-      title="سطح زبان"
-      icon={FaLayerGroup}
-      action={{ href: "/student/levels", label: "سطح‌ها" }}
+      title="سطح و مهارت‌های زبان"
+      className={className}
+      action={{ href: "/student/skills", label: "مشاهده مهارت‌ها" }}
     >
       {level ? (
         <>
