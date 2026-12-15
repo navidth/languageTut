@@ -1,5 +1,6 @@
 services:
   frontend:
+    image: language-tut-main-frontend
     build:
       context: .
       args:

@@ -44,8 +44,23 @@ jobs:
           printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
+      - name: Build production image
+        env:
+          PROD_ENV_B64: ${{ secrets.PROD_ENV_B64 }}
+        run: |
+          test -n "$PROD_ENV_B64"
+          umask 077
+          printf '%s' "$PROD_ENV_B64" | base64 --decode > .env
+          docker compose -p language-tut-main -f docker-compose.prod.yml build frontend
+
       - name: Create release directory
         run: ssh -i ~/.ssh/deploy_key cloud-admin@2.144.27.2 "mkdir -p ~/apps/language-tut-main"
+
+      - name: Upload production image
+        run: |
+          set -o pipefail
+          docker image save language-tut-main-frontend | gzip -1 | \
+            ssh -i ~/.ssh/deploy_key cloud-admin@2.144.27.2 docker image load
 
       - name: Upload application
         run: |
@@ -58,18 +73,14 @@ jobs:
             ./ "cloud-admin@2.144.27.2:~/apps/language-tut-main/"
 
       - name: Upload production environment
-        env:
-          PROD_ENV_B64: ${{ secrets.PROD_ENV_B64 }}
         run: |
-          test -n "$PROD_ENV_B64"
-          printf '%s' "$PROD_ENV_B64" | base64 --decode | \
-            ssh -i ~/.ssh/deploy_key cloud-admin@2.144.27.2 \
-              "umask 077; cat > ~/apps/language-tut-main/.env"
+          ssh -i ~/.ssh/deploy_key cloud-admin@2.144.27.2 \
+            'cd ~/apps/language-tut-main && umask 077 && cat > .env.tmp && mv .env.tmp .env' < .env
 
       - name: Deploy container
         run: |
           ssh -i ~/.ssh/deploy_key cloud-admin@2.144.27.2 \
-            "cd ~/apps/language-tut-main && docker compose -p language-tut-main -f docker-compose.prod.yml up -d --build --remove-orphans"
+            "cd ~/apps/language-tut-main && docker compose -p language-tut-main -f docker-compose.prod.yml up -d --no-build --pull never --remove-orphans"
 
       - name: Wait for frontend
         run: |
