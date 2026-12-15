@@ -4,6 +4,9 @@ Pushes to `main` run linting and a production build before deploying the
 frontend to `cloud-admin@2.144.27.2`. Manual workflow runs are also restricted
 to the `main` branch.
 
+GitHub Actions builds the Docker image and transfers it over SSH. Docker Compose
+starts the loaded image on the production host with pulls and builds disabled.
+
 The application is installed in `~/apps/language-tut-main`, runs as the
 `language-tut-main` Docker Compose project, and is exposed on port 3000 by
 default.
