@@ -30,6 +30,8 @@
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
   --color-brand-background: var(--brand-background);
+  --color-landing-highlight: var(--landing-highlight);
+  --color-landing-inverse-muted: var(--landing-inverse-muted);
   --color-primary-soft: var(--primary-soft);
   --color-secondary-soft: var(--secondary-soft);
   --color-accent-soft: var(--accent-soft);
@@ -64,6 +66,12 @@
   --brand-secondary: #244a5a;
   --brand-accent: #e77917;
   --brand-background: #fafafa;
+
+  /* Landing palette and shared background for its dark panels */
+  --landing-primary: #10232e;
+  --landing-gradient: linear-gradient(135deg, var(--landing-primary), var(--brand-secondary));
+  --landing-highlight: #ffba78;
+  --landing-inverse-muted: #d1e0e6;
 
   /* Typography */
   --font-english:
@@ -150,8 +158,10 @@
   --shadow-brand-md: 0 18px 48px rgb(0 0 0 / 0.5);
 }
 
-* {
-  border-color: var(--border);
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 html {
@@ -165,6 +175,49 @@ body {
   color: var(--foreground);
   font-family: var(--font-persian);
   text-rendering: optimizeLegibility;
+}
+
+.public-site {
+  --brand-primary: var(--landing-primary);
+  --background: #f6f9fa;
+  --foreground: var(--brand-primary);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --accent-foreground: var(--brand-primary);
+  --muted: #edf3f5;
+  --muted-foreground: #465e6a;
+  --border: #d6e2e8;
+  --input: #859da9;
+  --ring: var(--warning);
+  --primary-soft: #e2ebef;
+  --secondary-soft: #e7eff2;
+  --glass: color-mix(in srgb, var(--background) 94%, transparent);
+  --brand-accent-hover: color-mix(in srgb, var(--brand-accent) 84%, white);
+  --brand-accent-active: color-mix(in srgb, var(--brand-accent) 94%, black);
+  --landing-shadow: var(--landing-primary);
+  --shadow-brand-sm:
+    0 1px 2px color-mix(in srgb, var(--landing-shadow) 9%, transparent),
+    0 8px 24px color-mix(in srgb, var(--landing-shadow) 9%, transparent);
+  --shadow-brand-md: 0 18px 48px color-mix(in srgb, var(--landing-shadow) 18%, transparent);
+
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.dark .public-site {
+  --background: #0e1b23;
+  --foreground: #eef5f7;
+  --card: #172934;
+  --primary-foreground: var(--brand-primary);
+  --muted: #1c303c;
+  --muted-foreground: #b2c7d0;
+  --border: #324c5b;
+  --input: #698592;
+  --primary-soft: #233a47;
+  --secondary-soft: #1c303c;
+  --landing-shadow: black;
 }
 
 .public-site :where(h1, h2, h3) {
@@ -243,6 +296,19 @@ option {
 }
 
 @layer components {
+  .bg-landing-gradient {
+    --ring: var(--landing-highlight);
+    background-color: var(--landing-primary);
+    background-image: var(--landing-gradient);
+    color: #ffffff;
+  }
+
+  .landing-glow {
+    background-image:
+      radial-gradient(ellipse at 18% 20%, color-mix(in srgb, var(--brand-accent) 10%, transparent), transparent 36%),
+      radial-gradient(ellipse at 82% 55%, color-mix(in srgb, var(--brand-secondary) 14%, transparent), transparent 46%);
+  }
+
   .section-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -267,7 +333,7 @@ option {
   .landing-dot-grid {
     background-image: radial-gradient(
       circle,
-      color-mix(in srgb, var(--brand-secondary) 22%, transparent) 1px,
+      color-mix(in srgb, var(--muted-foreground) 25%, transparent) 1px,
       transparent 1px
     );
     background-size: 22px 22px;
@@ -307,18 +373,19 @@ option {
     background: var(--brand-accent) !important;
     color: var(--brand-primary) !important;
     font-weight: 700;
-    box-shadow: 0 8px 22px rgb(231 121 23 / 0.22);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--brand-accent) 22%, transparent);
   }
 
   .brand-button:hover {
-    border-color: #c85f0c !important;
-    background: #c85f0c !important;
+    border-color: var(--brand-accent-hover, #c85f0c) !important;
+    background: var(--brand-accent-hover, #c85f0c) !important;
     color: var(--brand-primary) !important;
     transform: translateY(-1px);
   }
 
   .brand-button:active {
-    background: #a94e08 !important;
+    border-color: var(--brand-accent-active, #a94e08) !important;
+    background: var(--brand-accent-active, #a94e08) !important;
     transform: translateY(0);
   }
 
@@ -332,7 +399,7 @@ option {
   .brand-button-inverse:hover {
     border-color: var(--brand-accent) !important;
     background: var(--accent-soft) !important;
-    color: var(--brand-primary) !important;
+    color: var(--foreground) !important;
   }
 
   .secondary-button {
@@ -343,7 +410,7 @@ option {
   }
 
   .secondary-button:hover {
-    background: #6c3265;
+    background: color-mix(in srgb, var(--brand-secondary) 88%, black);
   }
 
   .ghost-button {
@@ -356,7 +423,7 @@ option {
   .ghost-button:hover {
     border-color: var(--brand-accent);
     background: var(--accent-soft);
-    color: var(--brand-primary);
+    color: var(--foreground);
   }
 
   /* Destructive actions. In dark mode the red is light, so the text turns dark. */
@@ -386,7 +453,7 @@ option {
   }
 
   .brand-link:hover {
-    color: #7b3973;
+    color: color-mix(in srgb, var(--brand-secondary) 72%, var(--brand-primary));
     text-decoration-line: underline;
   }
 

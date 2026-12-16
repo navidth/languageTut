@@ -21,7 +21,7 @@ export default function NavbarIndex() {
         <MenuDesktop pathName={pathName} />
 
         <div className="mx-1 flex items-center gap-2 sm:mx-3">
-          <DarkThemeToggle className="cursor-pointer text-brand-secondary! hover:bg-accent-soft! hover:text-brand-primary! dark:text-brand-accent!" />
+          <DarkThemeToggle className="cursor-pointer text-brand-secondary! hover:bg-accent-soft! hover:text-warning! dark:text-landing-highlight!" />
 
           <LandingAccountAction />
         </div>

@@ -32,11 +32,7 @@ export default function HeroSplit() {
         {/* Each half keeps its text at the outer edge and its character toward
             the centre, so the two characters frame the AI button. The inner
             padding from lg up is the room that button needs. */}
-        <div className="relative flex overflow-hidden bg-[linear-gradient(59deg,rgba(220,220,220,1)_0%,rgba(255,255,255,1)_100%)] px-5 text-foreground sm:px-6 md:pe-10 lg:pe-18 xl:pe-20 dark:bg-[linear-gradient(59deg,var(--muted)_0%,var(--secondary-soft)_100%)]">
-          <div
-            className="pointer-events-none absolute -bottom-16 end-6 size-64 rounded-full bg-brand-accent/15 blur-3xl"
-            aria-hidden="true"
-          />
+        <div className="relative flex overflow-hidden bg-secondary-soft px-5 text-foreground sm:px-6 md:pe-10 lg:pe-18 xl:pe-20">
           <div className="relative mx-auto flex w-full max-w-xl items-stretch justify-between gap-3 sm:gap-4 lg:gap-6 xl:gap-8">
             <div className="flex min-w-0 flex-1 flex-col items-start justify-center pb-10 pt-24 text-start md:py-20">
               {/* Hidden where the column beside the character is too narrow for it: the smallest phones and md tablets.
@@ -85,11 +81,7 @@ export default function HeroSplit() {
           </div>
         </div>
 
-        <div className="relative flex overflow-hidden bg-gradient-to-br from-brand-primary to-brand-secondary px-5 text-white sm:px-6 md:ps-10 lg:ps-18 xl:ps-20">
-          <div
-            className="pointer-events-none absolute -bottom-16 start-6 size-64 rounded-full bg-brand-accent/20 blur-3xl"
-            aria-hidden="true"
-          />
+        <div className="bg-landing-gradient relative flex overflow-hidden px-5 sm:px-6 md:ps-10 lg:ps-18 xl:ps-20">
           <div className="relative mx-auto flex w-full max-w-xl items-stretch justify-between gap-3 sm:gap-4 lg:gap-6 xl:gap-8">
             <div className={poseFrameClass} {...enter(240)}>
               <Image
@@ -118,7 +110,7 @@ export default function HeroSplit() {
               </h1>
               <p
                 {...enter(280)}
-                className="hero-enter mb-6 text-xs sm:text-base text-white/75"
+                className="hero-enter mb-6 text-xs text-landing-inverse-muted sm:text-base"
               >
                 <span className="min-[401px]:hidden">مدیریت هوشمند کلاس‌ها</span>
                 <span className="hidden min-[401px]:inline">کلاس ها و شاگردانتان را هوشمند مدیریت کنید</span>
@@ -139,10 +131,10 @@ export default function HeroSplit() {
       >
         <Link
           href="/ai"
-          className="flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-full bg-background text-brand-primary shadow-2xl transition hover:scale-105 dark:ring-1 dark:ring-white/15"
+          className="flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-full border border-border bg-card text-card-foreground shadow-(--shadow-brand-md) transition hover:scale-105 hover:border-brand-accent dark:border-white/15"
         >
-          <HiSparkles className="mb-2 h-8 w-8 text-brand-primary dark:text-brand-accent" />
-          <span className="text-sm font-semibold dark:text-white">
+          <HiSparkles className="mb-2 h-8 w-8 text-warning" />
+          <span className="text-sm font-semibold">
             شروع هوشمند با AI
           </span>
         </Link>

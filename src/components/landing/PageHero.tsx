@@ -23,7 +23,7 @@ export default function PageHero({
       className="relative overflow-hidden bg-background px-4 pb-20 pt-32 sm:px-6 sm:pt-40 lg:pb-28 lg:pt-44"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,rgb(231_121_23/0.14),transparent_32%),radial-gradient(circle_at_85%_60%,rgb(85_38_79/0.14),transparent_36%)] mask-b-from-60%"
+        className="landing-glow pointer-events-none absolute inset-0 mask-b-from-60%"
         aria-hidden="true"
       />
       <div className="landing-dot-grid pointer-events-none absolute inset-x-0 top-0 h-80 opacity-60" aria-hidden="true" />

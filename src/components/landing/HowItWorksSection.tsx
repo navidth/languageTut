@@ -35,7 +35,7 @@ export default function HowItWorksSection() {
                   <Icon className="size-7" aria-hidden="true" />
                 </span>
                 <div className="pt-1 sm:pt-2">
-                  <span lang="en" dir="ltr" className="text-xs font-bold tracking-[0.22em] text-brand-accent">STEP 0{index + 1}</span>
+                  <span lang="en" dir="ltr" className="text-xs font-bold tracking-[0.22em] text-warning">STEP 0{index + 1}</span>
                   <h3 className="mt-2 text-xl font-black text-foreground">{title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">{text}</p>
                 </div>

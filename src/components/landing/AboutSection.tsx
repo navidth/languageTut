@@ -12,7 +12,7 @@ export default function AboutSection() {
       <div className="mx-auto max-w-6xl">
         <Reveal className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card shadow-[var(--shadow-brand-md)]">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative flex min-h-[24rem] flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-secondary to-brand-primary p-8 text-white sm:p-12">
+            <div className="bg-landing-gradient relative flex min-h-[24rem] flex-col justify-between overflow-hidden p-8 sm:p-12">
               <BrandMark variant="primary" inverse className="relative " />
               <blockquote className="relative">
                 <p className="-mt-5 max-w-md text-2xl font-black leading-relaxed sm:text-3xl">

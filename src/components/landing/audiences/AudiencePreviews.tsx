@@ -28,7 +28,7 @@ function segmentClass(index: number) {
 /** A learner's dashboard card: the level path, today's practice and the week. */
 export function LearnerPreview() {
   return (
-    <div className="h-full overflow-hidden rounded-t-2xl border border-b-0 border-border bg-card p-5 text-foreground shadow-[0_20px_44px_-16px_rgb(85_38_79/0.35)] sm:p-6 dark:shadow-[0_20px_44px_-16px_rgb(0_0_0/0.7)]">
+    <div className="h-full overflow-hidden rounded-t-2xl border border-b-0 border-border bg-card p-5 text-foreground shadow-(--shadow-brand-md) sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">مسیر یادگیری شما</p>

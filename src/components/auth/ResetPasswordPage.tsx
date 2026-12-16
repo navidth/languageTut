@@ -61,7 +61,7 @@ export default function ResetPasswordPage({ uid, token }: { uid: string; token: 
       className="relative overflow-hidden bg-background px-4 pb-24 pt-32 sm:px-6 sm:pt-40"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgb(231_121_23/0.12),transparent_32%),radial-gradient(circle_at_85%_70%,rgb(85_38_79/0.12),transparent_36%)]"
+        className="landing-glow pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
       <div className="landing-dot-grid pointer-events-none absolute inset-x-0 top-0 h-80 opacity-60" aria-hidden="true" />

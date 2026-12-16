@@ -13,7 +13,7 @@ export const BRAND_PROGRESS_THEME = {
 // Menu items. Shared by the landing bar and dock and the panel menus, so
 // every menu marks the current page the same way.
 export const activeMenuItemClass =
-  "bg-card text-foreground shadow-[0_1px_2px_rgb(19_9_18/0.08),0_4px_12px_-4px_rgb(85_38_79/0.3)] ring-1 ring-border dark:bg-white/12 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_2px_6px_rgb(0_0_0/0.5)] dark:ring-white/10";
+  "bg-card text-foreground shadow-(--shadow-brand-sm) ring-1 ring-border dark:bg-white/12 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_2px_6px_rgb(0_0_0/0.5)] dark:ring-white/10";
 
 // The hover fill is left to each menu, because it must contrast with the
 // surface behind that menu.

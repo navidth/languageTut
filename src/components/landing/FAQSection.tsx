@@ -21,7 +21,7 @@ export default function FAQSection() {
             <details key={question} className="group py-1" open={index === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-start text-lg font-bold text-foreground marker:content-none">
                 <span>{question}</span>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border bg-card text-brand-secondary group-open:bg-brand-accent group-open:text-brand-primary">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground group-open:bg-brand-accent group-open:text-brand-primary">
                   <HiPlus className="size-5 transition-transform group-open:rotate-45" aria-hidden="true" />
                 </span>
               </summary>

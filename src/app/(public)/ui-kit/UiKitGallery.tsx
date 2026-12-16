@@ -117,9 +117,9 @@ function CountdownDemo() {
           <p className="text-xs text-muted-foreground">روی سطح روشن</p>
           <Countdown seconds={seconds} fallback="۲۰ دقیقه" className="mt-1 text-2xl font-black text-foreground" />
         </div>
-        <div className="rounded-2xl bg-linear-to-br from-brand-primary to-brand-secondary p-4 text-center text-white">
+        <div className="bg-landing-gradient rounded-2xl p-4 text-center">
           <p className="text-xs text-white/70">روی سربرگ تیره</p>
-          <Countdown seconds={seconds} fallback="۲۰ دقیقه" className="dark mt-1 text-2xl font-black text-brand-accent" />
+          <Countdown seconds={seconds} fallback="۲۰ دقیقه" className="dark mt-1 text-2xl font-black text-landing-highlight" />
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">

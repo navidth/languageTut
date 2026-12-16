@@ -14,7 +14,7 @@ export default function AuthBrandPanel() {
   return (
     <aside
       aria-hidden="true"
-      className="relative hidden flex-col overflow-hidden bg-linear-to-br from-brand-primary via-brand-primary to-brand-secondary px-7 pt-7 text-white md:flex lg:px-8 lg:pt-8"
+      className="bg-landing-gradient relative hidden flex-col overflow-hidden px-7 pt-7 md:flex lg:px-8 lg:pt-8"
     >
       <div
         className="pointer-events-none absolute -end-16 -top-20 size-56 rounded-full bg-brand-accent/20 blur-3xl"
@@ -32,8 +32,8 @@ export default function AuthBrandPanel() {
         </h3>
         <ul className="mt-5 space-y-3">
           {AUTH_BRAND_PROMISES.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-white/80">
-              <HiCheck className="mt-0.5 size-5 shrink-0 text-brand-accent" aria-hidden="true" />
+            <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-landing-inverse-muted">
+              <HiCheck className="mt-0.5 size-5 shrink-0 text-landing-highlight" aria-hidden="true" />
               {item}
             </li>
           ))}

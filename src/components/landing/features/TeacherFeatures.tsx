@@ -8,14 +8,14 @@ export default function TeacherFeatures() {
   return (
     <section
       aria-labelledby="teacher-features-heading"
-      className="relative overflow-hidden bg-brand-primary px-4 py-24 text-white sm:px-6 lg:py-32"
+      className="bg-landing-gradient relative overflow-hidden px-4 py-24 sm:px-6 lg:py-32"
     >
       <div className="pointer-events-none absolute -start-40 top-0 size-120 rounded-full bg-brand-secondary/45 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-56 -end-24 size-128 rounded-full bg-brand-accent/10 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <span className="inline-flex rounded-full border border-brand-accent/35 bg-brand-accent/10 px-4 py-2 text-sm font-bold text-brand-accent">
+          <span className="inline-flex rounded-full border border-brand-accent/35 bg-brand-accent/10 px-4 py-2 text-sm font-bold text-landing-highlight">
             برای مدرس
           </span>
           <h2 id="teacher-features-heading" className="mt-5 text-3xl font-black leading-tight sm:text-5xl">

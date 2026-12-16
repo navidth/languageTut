@@ -27,7 +27,7 @@ export default function AboutApproach() {
               <span className="mx-auto grid size-18 place-items-center rounded-2xl bg-brand-primary text-brand-accent">
                 <Icon className="size-7" aria-hidden="true" />
               </span>
-              <span className="mt-5 block text-xs font-bold text-brand-accent">
+              <span className="mt-5 block text-xs font-bold text-warning">
                 گام {(index + 1).toLocaleString("fa-IR")}
               </span>
               <h3 className="mt-2 text-xl font-black text-foreground">{title}</h3>

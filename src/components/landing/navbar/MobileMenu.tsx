@@ -29,7 +29,7 @@ export default function MobileMenu({ pathName }: { pathName: string }) {
                                     {item.icon && typeof item.icon === "function" && (
                                           <item.icon
                                                 size={22}
-                                                className={`shrink-0 ${active ? "animate-[nav-icon-pop_450ms_ease-out] text-brand-accent" : ""}`}
+                                                className={`shrink-0 ${active ? "animate-[nav-icon-pop_450ms_ease-out] text-warning" : ""}`}
                                           />
                                     )}
                                     {/* The column grows from 0fr to 1fr, so the label opens to its own width. */}

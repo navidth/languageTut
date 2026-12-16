@@ -57,7 +57,7 @@ export default function LearnerFeatures() {
                           </span>
                         )}
                         <span
-                          className={`w-full rounded-t-xl ${current ? "bg-brand-accent" : index < CEFR_LEVELS.indexOf(FEATURE_SAMPLE_LEVEL) ? "bg-brand-secondary/70 dark:bg-brand-secondary" : "bg-primary-soft"}`}
+                          className={`w-full rounded-t-xl ${current ? "bg-brand-accent" : index < CEFR_LEVELS.indexOf(FEATURE_SAMPLE_LEVEL) ? "bg-brand-secondary/70 dark:bg-foreground/30" : "bg-primary-soft"}`}
                           style={{ height: `${28 + index * 12}%` }}
                         />
                         <span lang="en" className={`latin-code text-xs font-bold ${current ? "text-foreground" : "text-muted-foreground"}`}>

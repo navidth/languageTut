@@ -56,7 +56,7 @@ export default function PromoStrip() {
   return (
     <section
       aria-label="برندها و برنامه‌ها"
-      className="relative overflow-hidden border-y border-white/10 bg-brand-primary bg-linear-to-l from-brand-primary via-brand-secondary/45 to-brand-primary py-7 text-white sm:py-9"
+      className="bg-landing-gradient relative overflow-hidden border-y border-white/10 py-7 sm:py-9"
     >
       <Reveal className="mx-auto flex max-w-6xl items-center gap-4 px-4 sm:px-6">
         <div className="group min-w-0 flex-1 overflow-hidden mask-[linear-gradient(to_left,transparent,#000_10%,#000_90%,transparent)]">

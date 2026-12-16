@@ -18,7 +18,7 @@ const MenuDesktop = ({ pathName }: { pathName: string }) => {
                               >
                                     {/* Hidden below lg, so five items and the header actions fit on one line on tablets. */}
                                     {item.icon && typeof item.icon === "function" && (
-                                          <item.icon className={`hidden lg:block ${active ? "text-brand-accent" : ""}`} />
+                                          <item.icon className={`hidden lg:block ${active ? "text-warning" : ""}`} />
                                     )}
                                     {item.label}
                               </Link>

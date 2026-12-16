@@ -23,7 +23,7 @@ export default function AboutStory() {
           {aboutStoryPillars.map(({ icon: Icon, title, text }, index) => (
             <li
               key={title}
-              className={`relative overflow-hidden rounded-[1.75rem] p-7 sm:p-8 ${index === 0 ? "bg-gradient-to-br from-brand-secondary to-brand-primary text-white shadow-[var(--shadow-brand-md)]" : "surface-card"}`}
+              className={`relative overflow-hidden rounded-[1.75rem] p-7 sm:p-8 ${index === 0 ? "bg-landing-gradient shadow-[var(--shadow-brand-md)]" : "surface-card"}`}
             >
               {index === 0 && (
                 <div className="pointer-events-none absolute -bottom-16 -end-10 size-44 rounded-full bg-brand-accent/20 blur-3xl" aria-hidden="true" />

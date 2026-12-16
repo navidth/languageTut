@@ -89,24 +89,24 @@ export default function UserTypeSection() {
           <Reveal
             as="article"
             aria-labelledby="audience-teacher"
-            className={`${cardLayoutClass} bg-linear-to-br from-brand-primary via-brand-primary to-brand-secondary text-white shadow-(--shadow-brand-md) md:grid-cols-[1fr_1.1fr] dark:ring-1 dark:ring-white/10`}
+            className={`${cardLayoutClass} bg-landing-gradient shadow-(--shadow-brand-md) md:grid-cols-[1fr_1.1fr] dark:ring-1 dark:ring-white/10`}
           >
             {/* Copy stays first for reading order; from md it moves to the end side. */}
             <div className={`${copyClass} md:order-2`}>
-              <p className="inline-flex items-center gap-2 text-sm font-bold text-brand-accent">
+              <p className="inline-flex items-center gap-2 text-sm font-bold text-landing-highlight">
                 <HiUserGroup className="size-5" aria-hidden="true" />
                 برای مدرس
               </p>
               <h3 id="audience-teacher" className="mt-3 text-2xl font-black leading-snug sm:text-[1.75rem]">
                 مدیریت کمتر، تمرکز بیشتر بر آموزش
               </h3>
-              <p className="mt-3 leading-8 text-white/70">
+              <p className="mt-3 leading-8 text-landing-inverse-muted">
                 کلاس‌ها، زبان‌آموزان و روند یادگیری را در یک قاب ببینید و زمان بیشتری برای بازخورد و آموزش باکیفیت داشته باشید.
               </p>
               <ul className="mt-6 divide-y divide-white/10 border-y border-white/10" aria-label="امکانات مدرسان">
                 {teacherBenefits.map(({ icon: Icon, text }) => (
                   <li key={text} className="flex items-center gap-3 py-3 text-sm font-semibold text-white/85">
-                    <Icon className="size-5 shrink-0 text-brand-accent/80" aria-hidden="true" />
+                    <Icon className="size-5 shrink-0 text-landing-highlight" aria-hidden="true" />
                     {text}
                   </li>
                 ))}

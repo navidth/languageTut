@@ -81,7 +81,7 @@ export default async function CoursePage({ params }: Props) {
       />
       <CourseBackLink />
 
-      <header className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-primary via-brand-primary to-brand-secondary p-7 text-white shadow-[var(--shadow-brand-md)] md:p-10">
+      <header className="bg-landing-gradient relative overflow-hidden rounded-[2rem] p-7 shadow-[var(--shadow-brand-md)] md:p-10">
         <div className="pointer-events-none absolute -end-20 -top-24 size-72 rounded-full border-[3rem] border-white/[0.04]" aria-hidden="true" />
         <div className="relative grid items-end gap-8 lg:grid-cols-[1fr_auto]">
           <div>
@@ -93,7 +93,7 @@ export default async function CoursePage({ params }: Props) {
                 {courseType}
               </span>
               {course.is_recommended && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-brand-accent/30 bg-brand-accent/10 px-3 py-1 text-xs font-bold text-brand-accent">
+                <span className="inline-flex items-center gap-1 rounded-full border border-brand-accent/30 bg-brand-accent/10 px-3 py-1 text-xs font-bold text-landing-highlight">
                   <HiSparkles className="size-3.5" aria-hidden="true" />
                   دوره پیشنهادی
                 </span>
@@ -110,7 +110,7 @@ export default async function CoursePage({ params }: Props) {
 
           <div className="min-w-64 rounded-2xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-sm">
             <p className="text-xs text-white/55">هزینه دوره</p>
-            <strong className="mt-1 block text-2xl text-brand-accent">{formatCoursePrice(course)}</strong>
+            <strong className="mt-1 block text-2xl text-landing-highlight">{formatCoursePrice(course)}</strong>
             <CourseStartAction initialCourse={course} />
           </div>
         </div>
@@ -127,7 +127,7 @@ export default async function CoursePage({ params }: Props) {
 
       <section className="surface-card mt-8 rounded-3xl p-6 sm:p-8" aria-labelledby="course-details-title">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-brand-accent">
+          <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-warning">
             <HiCollection className="size-6" aria-hidden="true" />
           </span>
           <div>

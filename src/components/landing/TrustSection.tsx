@@ -20,7 +20,7 @@ export default function TrustSection() {
       <div className="relative mx-auto max-w-6xl">
         <Reveal className="grid items-end gap-8 lg:grid-cols-[1fr_0.75fr]">
           <div>
-            <span className="inline-flex rounded-full border border-brand-accent/35 bg-brand-accent/10 px-4 py-2 text-sm font-bold text-brand-accent">
+            <span className="inline-flex rounded-full border border-brand-accent/35 bg-brand-accent/10 px-4 py-2 text-sm font-bold text-landing-highlight">
               چهار مهارت، یک مسیر
             </span>
             <h2
@@ -30,7 +30,7 @@ export default function TrustSection() {
               زبان را یکپارچه یاد بگیرید، نه تکه‌تکه
             </h2>
           </div>
-          <p className="text-base leading-8 text-white/65 lg:pb-1">
+          <p className="text-base leading-8 text-landing-inverse-muted lg:pb-1">
             پیشرفت واقعی زمانی شکل می‌گیرد که مهارت‌های اصلی در کنار واژگان و
             دستور زبان، هماهنگ با یکدیگر تمرین شوند.
           </p>
@@ -55,12 +55,12 @@ export default function TrustSection() {
                 <p
                   lang="en"
                   dir="ltr"
-                  className="mt-8 text-start text-sm font-bold tracking-wide text-brand-accent"
+                  className="mt-8 text-start text-sm font-bold tracking-wide text-landing-highlight"
                 >
                   {english}
                 </p>
                 <h3 className="mt-1 text-2xl font-black">{persian}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/60">{text}</p>
+                <p className="mt-4 text-sm leading-7 text-landing-inverse-muted">{text}</p>
               </Reveal>
             ),
           )}
@@ -68,7 +68,7 @@ export default function TrustSection() {
 
         <Reveal
           delay={200}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-white/10 pt-8 text-sm font-semibold text-white/50"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-white/10 pt-8 text-sm font-semibold text-landing-inverse-muted"
         >
           <span>واژگان کاربردی</span>
           <span
